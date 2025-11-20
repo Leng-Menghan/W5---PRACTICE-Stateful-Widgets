@@ -31,6 +31,8 @@ class MyFavorite extends StatefulWidget {
 class _MyFavoriteState extends State<MyFavorite> {
   bool isFavorite = false;
 
+  Icon get favoriteIcon => isFavorite ? const Icon(Icons.favorite, color: Colors.red) : const Icon(Icons.favorite_border);
+
   void onPress(){
     setState(() {
       isFavorite = !isFavorite;
@@ -63,9 +65,7 @@ class _MyFavoriteState extends State<MyFavorite> {
           ),
           IconButton(
             onPressed: onPress,
-            icon: isFavorite
-                ?const Icon(Icons.favorite, color: Colors.red)
-                :const Icon(Icons.favorite_border, color: Colors.grey),
+            icon: favoriteIcon,
           ),
         ],
       ),
